@@ -12,6 +12,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png">
   <link rel="preload" href="/vendor/poppins-light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
+  <script>try{if(localStorage.getItem('scan-inbox-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#d2e3f5';document.querySelector('meta[name=color-scheme]').content='light'}}catch(e){}</script>
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -24,9 +25,10 @@
         <img class="brand-logo" src="/icons/logo.png" alt="" width="28" height="28">
         <h1>Scan inbox</h1>
       </div>
-      <a id="github-top" class="github-link" href="https://github.com/TheoGal/scan-inbox" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub" title="View source on GitHub">
-        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-      </a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+        <svg class="icon moon" viewBox="0 0 16 16" aria-hidden="true"><path stroke="none" d="M10.5 1.2A7 7 0 1 0 14.8 11 5.6 5.6 0 0 1 10.5 1.2z"/></svg>
+        <svg class="icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" stroke="none"/><path fill="none" stroke-width="1.5" stroke-linecap="round" d="M8 .9v1.9M8 13.2v1.9M.9 8h1.9M13.2 8h1.9M3 3l1.3 1.3M11.7 11.7 13 13M3 13l1.3-1.3M11.7 4.3 13 3"/></svg>
+      </button>
       <div id="source-controls" class="source-controls" aria-label="Scan sources">
         <button id="toggle" class="icon-button camera-only" type="button" aria-label="Start camera" title="Start camera">
           <svg class="icon icon-start" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/></svg>
@@ -96,7 +98,7 @@
     <textarea id="qr-text" maxlength="4096" rows="4" spellcheck="false"></textarea>
     <div id="qr-preview" class="qr-preview">
       <p id="qr-empty" class="qr-empty">Paste or type text above to generate a QR code.</p>
-      <p id="qr-error" class="qr-error" hidden>Too long to fit in a QR code — try shortening it.</p>
+      <p id="qr-error" class="qr-error" hidden>Too long to fit in a QR code - try shortening it.</p>
     </div>
     <div class="dialog-actions">
       <button id="qr-close" type="button">Close</button>

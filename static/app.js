@@ -15,6 +15,22 @@ const COOLDOWN_MS = 4000;   // a code must be out of view this long before it co
 const PENDING_KEY = 'scan-inbox.pending';
 
 const $ = (id) => document.getElementById(id);
+
+/* Theme: dark is the default; the choice is remembered per browser. */
+const themeToggle = $('theme-toggle');
+function isLight() { return document.documentElement.dataset.theme === 'light'; }
+function syncThemeLabel() { themeToggle.setAttribute('aria-label', isLight() ? 'Switch to dark theme' : 'Switch to light theme'); }
+function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+themeToggle.addEventListener('click', () => {
+  const light = !isLight();
+  if (light) document.documentElement.dataset.theme = 'light'; else delete document.documentElement.dataset.theme;
+  document.querySelector('meta[name=theme-color]').content = light ? '#d2e3f5' : '#0a1428';
+  document.querySelector('meta[name=color-scheme]').content = light ? 'light' : 'dark';
+  syncThemeLabel();
+  try { localStorage.setItem('scan-inbox-theme', light ? 'light' : 'dark'); } catch { /* storage unavailable */ }
+  if (els.qrDialog?.open) updateQr(); // redraw the open QR preview in the new colours
+});
+syncThemeLabel();
 const els = {
   scanner: $('scanner'), viewfinder: $('viewfinder'), video: $('video'), idle: $('idle'),
   toggle: $('toggle'), status: $('status'),
@@ -320,7 +336,7 @@ function render() {
   const needsPaging = view.length > size || unseen;
   els.pager.hidden = desktop.matches ? false : !needsPaging;
   els.pagerNav.hidden = !needsPaging;
-  els.range.textContent = view.length ? `${page * size + 1}–${page * size + slice.length} of ${view.length}` : '';
+  els.range.textContent = view.length ? `${page * size + 1}-${page * size + slice.length} of ${view.length}` : '';
   els.newer.disabled = page === 0;
   els.older.disabled = page >= pages - 1;
   els.unseen.hidden = !unseen;
@@ -753,7 +769,7 @@ function qrToSvg(qr) {
   const bg = document.createElementNS(svg.namespaceURI, 'rect');
   bg.setAttribute('width', size);
   bg.setAttribute('height', size);
-  bg.setAttribute('fill', '#fff');
+  bg.setAttribute('fill', cssVar('--qr-bg'));
   svg.append(bg);
   for (let row = 0; row < n; row++) {
     let col = 0;
@@ -766,7 +782,7 @@ function qrToSvg(qr) {
       rect.setAttribute('y', row + QR_MARGIN);
       rect.setAttribute('width', col - start);
       rect.setAttribute('height', 1);
-      rect.setAttribute('fill', '#000');
+      rect.setAttribute('fill', cssVar('--qr-ink'));
       svg.append(rect);
     }
   }
@@ -833,11 +849,16 @@ els.qrDownload.addEventListener('click', () => {
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = cssVar('--qr-bg');
   ctx.fillRect(0, 0, size, size);
-  // renderTo2dContext draws from (0,0); offset so the quiet-zone margin matches the SVG preview.
+  // Modules are drawn from (0,0); offset so the quiet-zone margin matches the SVG preview.
   ctx.translate(QR_MARGIN * cell, QR_MARGIN * cell);
-  qr.renderTo2dContext(ctx, cell);
+  ctx.fillStyle = cssVar('--qr-ink');
+  for (let row = 0; row < n; row++) {
+    for (let col = 0; col < n; col++) {
+      if (qr.isDark(row, col)) ctx.fillRect(col * cell, row * cell, cell, cell);
+    }
+  }
   canvas.toBlob((blob) => {
     if (!blob) return;
     const url = URL.createObjectURL(blob);

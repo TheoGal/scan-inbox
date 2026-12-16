@@ -14,7 +14,45 @@
   --row-h: 2.75rem;
   --warn-bg: #3a2c0a;
   --warn-ink: #ffe2a3;
+  --dialog: #101f3d;
+  --field: var(--bg);
+  --dim: #8b93a7;
+  --corner: #ffffff;
+  --on-danger: #050b1a;
+  --backdrop: rgb(3 8 20 / 0.7);
+  --qr-bg: #ffffff;
+  --qr-ink: #000000;
+  --qr-empty: #6b7280;
+  --qr-error: #b3261e;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Light theme: Spektre's light blue, tones of blue and grey-blue only, no white. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #d2e3f5;
+  --ink: #1b2130;
+  --muted: #55627a;
+  --line: #a9bfdb;
+  --accent: #2f5fcf;
+  --on-accent: #e6eefb;
+  --accent-tint: #b3cdee;
+  --well: #b8cce4;
+  --hit: #1f8f5f;
+  --payload: #7a4f00;
+  --danger: #b83a2a;
+  --warn-bg: #e3d6a8;
+  --warn-ink: #4f3b00;
+  --dialog: #c4d7ee;
+  --field: #d9e7f6;
+  --dim: #5f6b7e;
+  --corner: #dbe8f7;
+  --on-danger: #e6eefb;
+  --backdrop: rgb(27 33 48 / 0.35);
+  --qr-bg: #e3ecf8;
+  --qr-ink: #0b1220;
+  --qr-empty: #55627a;
+  --qr-error: #b3261e;
 }
 
 @font-face {
@@ -197,7 +235,7 @@ h1 { margin: 0; font-family: "Poppins", var(--sans); font-size: 1.5rem; font-wei
   display: grid;
   place-items: center;
   margin: 0;
-  color: #8b93a7;
+  color: var(--dim);
   font-size: 0.95rem;
 }
 .viewfinder.on .idle { display: none; }
@@ -206,7 +244,7 @@ h1 { margin: 0; font-family: "Poppins", var(--sans); font-size: 1.5rem; font-wei
   position: absolute;
   width: 2.25rem;
   height: 2.25rem;
-  border: 0 solid #fff;
+  border: 0 solid var(--corner);
   opacity: 0.9;
   filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.6));
   transition: border-color 0.15s;
@@ -312,6 +350,25 @@ h1 { margin: 0; font-family: "Poppins", var(--sans); font-size: 1.5rem; font-wei
 .github-link { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; color: var(--muted); }
 .github-link:hover { color: var(--ink); }
 .github-link .icon { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+/* Round theme switch, top right next to the title (mobile) / after the buttons (desktop). */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--accent); }
+.theme-toggle .icon { width: 0.9rem; height: 0.9rem; fill: currentColor; stroke: currentColor; stroke-linejoin: round; }
+.theme-toggle .sun { display: none; }
+:root[data-theme="light"] .theme-toggle .sun { display: block; }
+:root[data-theme="light"] .theme-toggle .moon { display: none; }
 #github-bottom { grid-column: 3; justify-self: end; display: none; }
 
 /* ---- detail dialog (desktop: click a row) ------------------------------ */
@@ -320,10 +377,10 @@ dialog {
   padding: 1rem;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #101f3d;
+  background: var(--dialog);
   color: var(--ink);
 }
-dialog::backdrop { background: rgb(3 8 20 / 0.7); }
+dialog::backdrop { background: var(--backdrop); }
 dialog pre { max-height: 60vh; margin: 0 0 1rem; overflow: auto; color: var(--payload); font: 0.9rem/1.45 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 0.75rem; }
 
@@ -337,12 +394,12 @@ dialog pre { max-height: 60vh; margin: 0 0 1rem; overflow: auto; color: var(--pa
   margin: 0 0 1rem;
   padding: 1rem;
   border-radius: 8px;
-  background: #ffffff; /* a real QR needs a light, high-contrast background to scan reliably */
+  background: var(--qr-bg); /* a real QR needs a light, high-contrast background to scan reliably */
 }
 .qr-preview svg { display: block; width: 11rem; height: 11rem; }
 .qr-preview[hidden], .qr-preview [hidden] { display: none; }
-.qr-empty { margin: 0; color: #6b7280; font-size: 0.85rem; text-align: center; }
-.qr-error { margin: 0; color: #b3261e; font-size: 0.85rem; text-align: center; font-weight: 600; }
+.qr-empty { margin: 0; color: var(--qr-empty); font-size: 0.85rem; text-align: center; }
+.qr-error { margin: 0; color: var(--qr-error); font-size: 0.85rem; text-align: center; font-weight: 600; }
 .dialog-actions button { padding: 0.5rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-size: 0.9rem; cursor: pointer; }
 
 /* ---- desktop (mouse/trackpad): no camera, no page scrollbar, one line per scan */
@@ -354,7 +411,8 @@ dialog pre { max-height: 60vh; margin: 0 0 1rem; overflow: auto; color: var(--pa
   .top { flex-wrap: nowrap; margin-bottom: 1.5rem; }
   .top .source-controls { flex: 0 0 auto; margin-bottom: 0; }
   .camera-only { display: none; }
-  #github-top { display: none; }
+  .top .source-controls { order: 1; margin-left: auto; }
+  .theme-toggle { order: 2; }
   #github-bottom { display: inline-flex; }
   .results { display: flex; flex: 1; flex-direction: column; min-height: 0; }
   .tape { flex: 1; min-height: 0; overflow: hidden; }
@@ -377,10 +435,10 @@ dialog textarea {
   padding: 0.6rem;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--bg);
+  background: var(--field);
   color: var(--payload);
   font: 0.9rem/1.45 var(--sans);
   resize: vertical;
 }
 .dialog-actions button.primary { border-color: transparent; background: var(--accent); color: var(--on-accent); font-weight: 600; }
-.dialog-actions button.danger { border-color: transparent; background: var(--danger); color: var(--well); font-weight: 600; }
+.dialog-actions button.danger { border-color: transparent; background: var(--danger); color: var(--on-danger); font-weight: 600; }
